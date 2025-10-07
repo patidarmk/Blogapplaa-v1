@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import PostCard from "@/components/PostCard";
 import { posts } from "@/data/posts";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 const Home = () => {
   const featuredPosts = posts.slice(0, 3);

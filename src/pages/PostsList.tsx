@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Link, useSearch } from "@tanstack/react-router"
+import { Link, useLocation } from "@tanstack/react-router"
 import { Button } from "@/components/ui/button"
 import { ArrowLeft } from "lucide-react"
 import PostCard from "@/components/PostCard"
@@ -13,9 +13,10 @@ import Breadcrumbs from "@/components/Breadcrumbs"
 const POSTS_PER_PAGE = 6
 
 const PostsList = () => {
-  const search = useSearch({ from: "/posts" })
-  const [searchTerm, setSearchTerm] = React.useState(search.q || "")
-  const [selectedCategory, setSelectedCategory] = React.useState(search.category || "all")
+  const location = useLocation()
+  const urlParams = new URLSearchParams(location.search)
+  const [searchTerm, setSearchTerm] = React.useState(urlParams.get('q') || "")
+  const [selectedCategory, setSelectedCategory] = React.useState(urlParams.get('category') || "all")
   const [currentPage, setCurrentPage] = React.useState(1)
 
   const filteredPosts = React.useMemo(() => {
@@ -55,7 +56,7 @@ const PostsList = () => {
 
         <SearchBar
           searchTerm={searchTerm}
-          setSearchTerm={          setSearchTerm={setSearchTerm}
+          setSearchTerm={setSearchTerm}
           selectedCategory={selectedCategory}
           setSelectedCategory={setSelectedCategory}
           onSearch={handleSearch}

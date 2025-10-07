@@ -15,7 +15,7 @@ import PostsList from "./pages/PostsList"
 import PostDetail from "./pages/PostDetail"
 import CreatePost from "./pages/CreatePost"
 import Categories from "./pages/Categories"
-import SearchPage from "./pages/Search"
+import Search from "./pages/Search"
 import About from "./pages/About"
 import Contact from "./pages/Contact"
 import NotFound from "./pages/NotFound"
@@ -40,7 +40,7 @@ const postsRoute = createRoute({ getParentRoute: () => rootRoute, path: '/posts'
 const postDetailRoute = createRoute({ getParentRoute: () => rootRoute, path: '/posts/$slug', component: PostDetail })
 const createPostRoute = createRoute({ getParentRoute: () => rootRoute, path: '/create-post', component: CreatePost })
 const categoriesRoute = createRoute({ getParentRoute: () => rootRoute, path: '/categories', component: Categories })
-const searchRoute = createRoute({ getParentRoute: () => rootRoute, path: '/search', component: SearchPage })
+const searchRoute = createRoute({ getParentRoute: () => rootRoute, path: '/search', component: Search })
 const aboutRoute = createRoute({ getParentRoute: () => rootRoute, path: '/about', component: About })
 const contactRoute = createRoute({ getParentRoute: () => rootRoute, path: '/contact', component: Contact })
 const notFoundRoute = createRoute({ getParentRoute: () => rootRoute, path: '*', component: NotFound })
@@ -49,7 +49,7 @@ const routeTree = rootRoute.addChildren([
   homeRoute, postsRoute, postDetailRoute, createPostRoute, categoriesRoute, searchRoute, aboutRoute, contactRoute, notFoundRoute
 ])
 
-const router = createRouter({ routeTree, defaultPreload: 'intent' as const, defaultPreloadStaleTime: 0 })
+const router = createRouter({ routeTree })
 
 declare module '@tanstack/react-router' {
   interface Register { router: typeof router }
