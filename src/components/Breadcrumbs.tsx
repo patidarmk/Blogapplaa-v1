@@ -12,7 +12,7 @@ interface Crumb {
 }
 
 const Breadcrumbs = () => {
-  const match = useMatch();
+  const match = useMatch({ strict: false });
 
   const getCrumbs = (): Crumb[] => {
     const path = match?.pathname || "";

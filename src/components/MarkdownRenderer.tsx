@@ -10,7 +10,7 @@ interface CodeProps {
   inline?: boolean;
   className?: string;
   children?: React.ReactNode;
-  ...props: any;
+  [key: string]: any;
 }
 
 const MarkdownRenderer = ({ content }: { content: string }) => {

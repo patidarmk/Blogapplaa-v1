@@ -6,7 +6,7 @@ import {
   createRoute, 
   Outlet 
 } from '@tanstack/react-router'
-import { Sonner } from "@/components/ui/sonner"
+import { Toaster } from "sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import Layout from "./components/Layout"
@@ -26,7 +26,7 @@ const rootRoute = createRootRoute({
   component: () => (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <Sonner />
+        <Toaster />
         <Layout>
           <Outlet />
         </Layout>
