@@ -1,19 +1,19 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { useToast } from "@/components/ui/use-toast";
-import { showSuccess, showError } from "@/utils/toast";
-import { categories } from "@/data/categories";
-import { useRouter } from "@tanstack/react-router";
+import * as React from "react"
+import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { z } from "zod"
+import { toast } from "sonner"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Textarea } from "@/components/ui/textarea"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Label } from "@/components/ui/label"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { categories } from "@/data/categories"
+import { useRouter } from "@tanstack/react-router"
+import { useState } from "react"
 
 const schema = z.object({
   title: z.string().min(1, "Title is required").max(200, "Title too long"),
@@ -21,27 +21,26 @@ const schema = z.object({
   content: z.string().min(100, "Content must be at least 100 characters"),
   category: z.string().min(1, "Category is required"),
   tags: z.string().optional(),
-});
+})
 
-type FormData = z.infer<typeof schema>;
+type FormData = z.infer<typeof schema>
 
 const CreatePostForm = () => {
-  const { toast } = useToast();
-  const router = useRouter();
-  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<FormData>({
+  const router = useRouter()
+  const [selectedCategory, setSelectedCategory] = useState("")
+  const { register, handleSubmit, setValue, formState: { errors, isSubmitting } } = useForm<FormData>({
     resolver: zodResolver(schema),
-  });
+  })
 
   const onSubmit = async (data: FormData) => {
     try {
-      // Mock submission - in real app, send to API
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-      showSuccess("Post created successfully!");
-      router.navigate({ to: "/posts" });
+      await new Promise((resolve) => setTimeout(resolve, 1000))
+      toast.success("Post created successfully!")
+      router.navigate({ to: "/posts" })
     } catch (error) {
-      showError("Failed to create post. Please try again.");
+      toast.error("Failed to create post. Please try again.")
     }
-  };
+  }
 
   return (
     <Card>
@@ -53,12 +52,12 @@ const CreatePostForm = () => {
           <div>
             <Label htmlFor="title">Title</Label>
             <Input id="title" {...register("title")} />
-            {errors.title && <p className="text-sm text-destructive">{errors.title.message}</p>}
+            {errors.title && <p className="text-sm text-red-500">{errors.title.message}</p>}
           </div>
           <div>
             <Label htmlFor="excerpt">Excerpt</Label>
             <Textarea id="excerpt" {...register("excerpt")} rows={3} />
-            {errors.excerpt && <p className="text-sm text-destructive">{errors.excerpt.message}</p>}
+            {errors.excerpt && <p className="text-sm text-red-500">{errors.excerpt.message}</p>}
           </div>
           <div>
             <Label htmlFor="content">Content (Markdown Supported)</Label>
@@ -68,11 +67,11 @@ const CreatePostForm = () => {
               rows={15}
               placeholder="# Heading\n\nWrite your post in markdown..."
             />
-            {errors.content && <p className="text-sm text-destructive">{errors.content.message}</p>}
+            {errors.content && <p className="text-sm text-red-500">{errors.content.message}</p>}
           </div>
           <div>
             <Label htmlFor="category">Category</Label>
-            <Select {...register("category")}>
+            <Select value={selectedCategory} onValueChange={(value) => { setSelectedCategory(value); setValue("category", value) }}>
               <SelectTrigger>
                 <SelectValue placeholder="Select a category" />
               </SelectTrigger>
@@ -84,7 +83,7 @@ const CreatePostForm = () => {
                 ))}
               </SelectContent>
             </Select>
-            {errors.category && <p className="text-sm text-destructive">{errors.category.message}</p>}
+            {errors.category && <p className="text-sm text-red-500">{errors.category.message}</p>}
           </div>
           <div>
             <Label htmlFor="tags">Tags (comma-separated)</Label>
@@ -96,7 +95,7 @@ const CreatePostForm = () => {
         </form>
       </CardContent>
     </Card>
-  );
-};
+  )
+}
 
-export default CreatePostForm;
+export default CreatePostForm
